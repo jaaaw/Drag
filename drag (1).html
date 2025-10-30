@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>أدوية آمنة للحامل</title>
+  <style>
+    body {
+      font-family: "Cairo", sans-serif;
+      background-color: #f7fbfa;
+      margin: 0;
+      padding: 20px;
+      direction: rtl;
+    }
+
+    h1 {
+      text-align: center;
+      color: #2a7b70;
+    }
+
+    .note-top {
+      text-align: center;
+      background: #e8f5f2;
+      border: 1px solid #b9ded6;
+      border-radius: 10px;
+      padding: 10px;
+      color: #25655a;
+      font-size: 15px;
+      margin-bottom: 20px;
+    }
+
+    input {
+      display: block;
+      margin: 20px auto;
+      padding: 10px;
+      width: 80%;
+      max-width: 400px;
+      border: 2px solid #2a7b70;
+      border-radius: 8px;
+      font-size: 16px;
+    }
+
+    .category {
+      background: white;
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 25px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+
+    .category h2 {
+      margin-top: 0;
+      color: #25655a;
+      border-right: 5px solid #2a7b70;
+      padding-right: 10px;
+    }
+
+    .drugs {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .drug {
+      background-color: #fdfdfd;
+      border-radius: 10px;
+      padding: 10px;
+      border-right: 5px solid #28a745;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+      transition: transform 0.2s;
+    }
+
+    .drug:hover {
+      transform: scale(1.03);
+    }
+
+    .drug h3 {
+      margin: 0;
+      color: #333;
+    }
+
+    .note {
+      font-size: 14px;
+      color: #555;
+    }
+
+    .no-results {
+      text-align: center;
+      color: #999;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+  <h1> أدوية آمنة للحامل 🩺</h1>
+
+  <!-- <div class="note-top">
+    ⚠️ المعلومات التالية لغرض التثقيف فقط، ويجب دائمًا استشارة الطبيب قبل استخدام أي دواء أثناء الحمل.
+  </div> -->
+
+  <input type="text" id="search" placeholder="ابحث عن اسم الدواء أو الفئة..." />
+
+  <div id="categories"></div>
+
+  <script>
+    // بيانات الفئات تحتوي فقط على الأدوية الآمنة
+    const data = [
+      {
+        category: "أدوية البرد",
+        drugs: [
+          { name: "Paracetamol", usage: "مسكن للألم وخافض حرارة", notes: "يُستخدم بالجرعة الموصى بها فقط" },
+          { name: "Tears Natural", usage: "مرطب للعين (في حالات حساسية الأنف أو العين)", notes: "آمن تمامًا أثناء الحمل" }
+        ]
+      },
+      {
+        category: "أدوية الجهاز الهضمي",
+        drugs: [
+          { name: "Omeprazole", usage: "علاج الحموضة وارتجاع المريء", notes: "آمن نسبيًا عند الحاجة" },
+          { name: "Ranitidine", usage: "يقلل الحموضة", notes: "يُستخدم بجرعات معتدلة" }
+        ]
+      },
+      {
+        category: "الفيتامينات والمكملات",
+        drugs: [
+          { name: "Folic Acid", usage: "دعم نمو الجنين ومنع التشوهات", notes: "يُستخدم من أول الحمل" },
+          { name: "Iron Supplements", usage: "علاج ومنع فقر الدم", notes: "آمن بجرعات الطبيب" },
+          { name: "Vitamin D", usage: "دعم نمو العظام والمناعة", notes: "آمن بجرعات محددة" }
+        ]
+      }
+    ];
+
+    const categoriesContainer = document.getElementById("categories");
+    const searchInput = document.getElementById("search");
+
+    function renderCategories(filteredData) {
+      categoriesContainer.innerHTML = "";
+
+      if (filteredData.length === 0) {
+        categoriesContainer.innerHTML = `<p class="no-results">لا توجد نتائج مطابقة 🔍</p>`;
+        return;
+      }
+
+      filteredData.forEach(cat => {
+        const catDiv = document.createElement("div");
+        catDiv.className = "category";
+        catDiv.innerHTML = `<h2>${cat.category}</h2>`;
+
+        const drugsDiv = document.createElement("div");
+        drugsDiv.className = "drugs";
+
+        cat.drugs.forEach(drug => {
+          const drugCard = document.createElement("div");
+          drugCard.className = "drug";
+          drugCard.innerHTML = `
+            <h3>${drug.name}</h3>
+            <p><strong>الاستخدام:</strong> ${drug.usage}</p>
+            <p class="note">${drug.notes}</p>
+          `;
+          drugsDiv.appendChild(drugCard);
+        });
+
+        catDiv.appendChild(drugsDiv);
+        categoriesContainer.appendChild(catDiv);
+      });
+    }
+
+    searchInput.addEventListener("input", (e) => {
+      const text = e.target.value.toLowerCase();
+
+      const filtered = data
+        .map(cat => ({
+          ...cat,
+          drugs: cat.drugs.filter(drug =>
+            drug.name.toLowerCase().includes(text) ||
+            cat.category.toLowerCase().includes(text)
+          )
+        }))
+        .filter(cat => cat.drugs.length > 0);
+
+      renderCategories(filtered);
+    });
+
+    renderCategories(data);
+  </script>
+</body>
+</html>
